@@ -1,3 +1,5 @@
+> Historisk rapport. Aktuell migrationsstatus: [checklista 1.7.1](../docs/migration-1.7.1-checklist.md).
+
 # Release readiness report – 0.1.0-rc.1
 
 ## Sammanfattning

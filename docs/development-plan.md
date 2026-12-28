@@ -685,3 +685,8 @@ Bakgrund: praktisk testning visade att `Gör nästa steg` inte var en tillräckl
 - CI passerar från ren checkout.
 
 **Beroenden:** steg 30
+
+
+## Migrationscheckpoint – 1.6.0 / GPT Byggaren 1.7.1
+
+Befintliga utvecklingssteg 1–31 bevaras som historik. För den aktuella migreringen gäller `migration-1.7.1-checklist.md`. Sex peer-runtimes ersätter tidigare fem; Custom GPT är historiskt. Verifiera lokal byggkedja och GitHub CI; därefter verklig hostacceptans enligt den aktuella checklistan.

@@ -19,6 +19,7 @@ SKILL_ARCHIVES = {
     "chat": "assistant/skills",
     "plugin": "skills",
     "claude-skills": "skills",
+    "claude-plugin": "skills",
 }
 
 def headings(text: str) -> list[str]:
@@ -30,7 +31,7 @@ def verify(root: Path, version: str, dist: Path) -> list[str]:
     for skill in SKILLS:
         source = root / "canonical" / "skills" / skill / "behavior.md"
         originals[skill] = [h for h in headings(source.read_text(encoding="utf-8")) if h != "Ansvarsgränser"]
-    for target in ("chat", "plugin", "claude-project", "claude-skills", "opencode"):
+    for target in ("chat", "plugin", "claude-project", "claude-skills", "claude-plugin", "opencode"):
         archive = dist / f"presentationsbyggaren-{target}-{version}.zip"
         if not archive.is_file():
             errors.append(f"Missing archive: {archive.name}")
@@ -44,6 +45,18 @@ def verify(root: Path, version: str, dist: Path) -> list[str]:
             )]
             for item in forbidden:
                 errors.append(f"{target}: retired Custom GPT resource included: {item}")
+            if target == "claude-plugin":
+                import json
+                manifest = json.loads(z.read(".claude-plugin/plugin.json"))
+                if manifest.get("name") != "presentationsbyggaren" or manifest.get("version") != version:
+                    errors.append("Claude Plugin identity/version mismatch")
+                if "skills/start/SKILL.md" not in names:
+                    errors.append("Claude Plugin missing start router")
+                else:
+                    router = z.read("skills/start/SKILL.md").decode("utf-8")
+                    for skill in SKILLS:
+                        if f"/presentationsbyggaren:{skill}" not in router:
+                            errors.append(f"Claude start missing route {skill}")
             for skill in SKILLS:
                 if target in ARCHIVES:
                     entry = ARCHIVES[target]

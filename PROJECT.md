@@ -20,10 +20,10 @@ Ledning, strategi, IT-arkitektur, teknik, utbildning och workshop.
 
 ## Arkitektur
 
-Gemensam `canonical/core.md` och fyra modulära Skills enligt `gpt-project.yaml`. Originalmotorn GPT Byggaren 1.6.28 bygger fem peer-distributioner: Chat, Plugin, Claude Project, Claude Skills, OpenCode. Äldre Custom GPT-distribution är historisk.
+Gemensam `canonical/core.md` och fyra modulära Skills enligt `gpt-project.yaml`. Originalmotorn GPT Byggaren 1.7.1 bygger sex peer-distributioner: Chat, Plugin, Claude Project, Claude Skills, Claude Plugin, OpenCode. Äldre Custom GPT-distribution är historisk.
 
-Renderings- och filförmågor kommer från värden. Paketet får inte påstå att den faktiskt har skapat en PPTX om värden inte har genererat filen. Projektet är ingen generell PowerPoint-renderingsmotor.
+Renderings- och filförmågor kommer från värden. Paketet får inte påstå att den faktiskt har skapat en PPTX om värden inte har genererat filen. Projektet är ingen generell PowerPoint-renderingsmotor. Den projektspecifika valfria Engine ZIP behåller validerings- och bildlagerverktygen.
 
 ## Kvalitet och verifiering
 
-CI har verifierat deklarerade fem runtimepaket, originalmotorns självtest och deterministiska tester. Funktionsprov av renderad presentation, användarens slide-godkännande och cross-model-beteende återstår. Se `STATUS.md` och `docs/migration-1.6.28-checklist.md`.
+Lokal migrationsverifiering kontrollerar sex runtimepaket, originalmotorns självtest och deterministiska tester. Funktionsprov av renderad presentation, användarens slide-godkännande och cross-model-beteende återstår. Se `STATUS.md` och `docs/migration-1.7.1-checklist.md`.

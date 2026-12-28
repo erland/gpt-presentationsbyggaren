@@ -1,21 +1,17 @@
-# Status – Presentationsbyggaren
+# Status – Presentationsbyggaren 1.6.0
 
-## GPT Byggaren 1.6.28
+## GPT Byggaren 1.7.1
 
-Migreringens projektmodell och fyra modulära Skills är aktiverade. CI på `main` efter PR #10 lyckades (GitHub Actions run 40023315106). Den versionslåsta originalmotorn installerades och byggde projekt-ZIP samt Chat, Plugin, Claude Project, Claude Skills och OpenCode med validering. Detta är **paket-/strukturverifiering**, inte bevis för funktionell presentationsgenerering.
+Migrerad från main vid 5de8642 (release v1.5.2). Fyra befintliga modulära Skills med oförändrad canonical core, Skill-behavior och Knowledge; sex peer-distributioner inklusive Claude Plugin med `/presentationsbyggaren:start`. Separat projektspecifik Engine ZIP behålls.
 
-Det tidigare projektets utvecklingssteg 1–31 är sedan tidigare implementerade. `project-status.yaml` behåller detta som historik. Under den pågående migrationen gäller separat checklista.
+## Verifiering
 
-## Presentationsbeteende
+Lokal originalmotor-selftest, projektvalidering, 50 deterministiska tester, bygg- och distributionskontroll samt projektspecifik Engine-selftest. Lint 0/0, hygiene, checksummor, leveransvalidering och lokalt CI-bygge från projekt-ZIP (0.0.0-ci) PASS. Se migrationschecklistan för status. CI på GitHub med 1.7.1 och funktionell hostacceptans är ännu inte körda.
 
-Planen `presentation-plan.md` är fortsatt auktoritativ. Visual-first skapar en enda slutlig slidebild åt gången och använder explicit godkännande och önskat nästa slide-nummer. Bildbaserad PPTX är inte objektredigerbar. Copilot-handoff är experimentellt.
+## Kvar
 
-## Kvar innan release
+- Granska migreringen och kör GitHub CI före merge.
+- Praktiskt testa tvåstegsbildflödet, explicit slidegodkännande, PPTX/PDF-renderbarhet och Claude start-router i verklig host.
+- Cross-model-kvalificering och release-workflow.
 
-- Funktionellt end-to-end-test av bildgenerering och explicit dialog.
-- Verklig renderbar PPTX/PDF och kontroll av skilda redigerbarhetslägen.
-- Värdmiljö- och cross-model-kvalificering.
-- Migrationshygien: analysera gamla scripts/templates, referenser, status och historisk dokumentation; ta inte bort resurser utan kontrollerad ersättning.
-- Granska release-workflow genom en verklig release eller separat testbar körning.
-
-Nästa steg: praktiskt visual-first-acceptanstest och slutlig migrationshygien.
+Historik från tidigare migrering: `docs/migration-1.6.28-checklist.md`. Aktuell: `docs/migration-1.7.1-checklist.md`.

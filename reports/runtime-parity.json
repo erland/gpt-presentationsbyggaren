@@ -2,21 +2,49 @@
   "schema_version": 2,
   "reference": {
     "type": "canonical_contract",
-    "description": "gpt-project.yaml and assistant/instructions.md"
+    "description": "gpt-project.yaml canonical/core.md and modular Skills"
   },
   "runtimes": {
     "chatgpt_chat": {
-      "level": "high",
-      "release_recommendation": "publish",
-      "notes": [
-        "Canonical instruction and Knowledge are packaged directly. Tool availability depends on the active ChatGPT environment."
-      ]
-    },
-    "chatgpt_custom": {
-      "level": "high",
+      "level": "moderate",
       "release_recommendation": "publish_with_warning",
       "notes": [
-        "Canonical instruction is identical. Knowledge is packaged within configured limits. Presentation/file tools depend on enabled Custom GPT capabilities."
+        "Declared build target; functionality in this host is not verified."
+      ]
+    },
+    "claude_plugin": {
+      "level": "moderate",
+      "release_recommendation": "publish_with_warning",
+      "notes": [
+        "Declared build target; functionality in this host is not verified."
+      ]
+    },
+    "claude_project": {
+      "level": "moderate",
+      "release_recommendation": "publish_with_warning",
+      "notes": [
+        "Declared build target; functionality in this host is not verified."
+      ]
+    },
+    "claude_skills": {
+      "level": "moderate",
+      "release_recommendation": "publish_with_warning",
+      "notes": [
+        "Declared build target; functionality in this host is not verified."
+      ]
+    },
+    "openai_plugin": {
+      "level": "moderate",
+      "release_recommendation": "publish_with_warning",
+      "notes": [
+        "Declared build target; functionality in this host is not verified."
+      ]
+    },
+    "opencode": {
+      "level": "moderate",
+      "release_recommendation": "publish_with_warning",
+      "notes": [
+        "Declared build target; functionality in this host is not verified."
       ]
     }
   },
@@ -28,10 +56,28 @@
       "criticality": "critical",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -42,52 +88,60 @@
       "criticality": "critical",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
     {
       "category": "behavior",
       "id": "behavior_3",
-      "title": "Rubriken ska när det är lämpligt uttrycka **slutsatsen eller poängen**",
-      "criticality": "critical",
-      "runtime_states": {
-        "chatgpt_chat": {
-          "state": "equivalent"
-        },
-        "chatgpt_custom": {
-          "state": "equivalent"
-        }
-      }
-    },
-    {
-      "category": "behavior",
-      "id": "behavior_4",
-      "title": "Separera det som ska **synas** från det som ska **sägas**.",
-      "criticality": "critical",
-      "runtime_states": {
-        "chatgpt_chat": {
-          "state": "equivalent"
-        },
-        "chatgpt_custom": {
-          "state": "equivalent"
-        }
-      }
-    },
-    {
-      "category": "behavior",
-      "id": "behavior_5",
       "title": "## \"Gör nästa steg\"",
       "criticality": "critical",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Canonical behavior requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -99,11 +153,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Availability depends on the active ChatGPT tool configuration."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Availability depends on capabilities enabled for the Custom GPT."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -115,11 +185,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Availability depends on the active ChatGPT tool configuration."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Availability depends on capabilities enabled for the Custom GPT."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -131,11 +217,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Availability depends on the active ChatGPT tool configuration."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Availability depends on capabilities enabled for the Custom GPT."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -147,11 +249,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Availability depends on the active ChatGPT tool configuration."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Availability depends on capabilities enabled for the Custom GPT."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -163,11 +281,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Availability depends on the active ChatGPT tool configuration."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Availability depends on capabilities enabled for the Custom GPT."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -179,11 +313,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Availability depends on the active ChatGPT tool configuration."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Availability depends on capabilities enabled for the Custom GPT."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -195,11 +345,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Availability depends on the active ChatGPT tool configuration."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Availability depends on capabilities enabled for the Custom GPT."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -211,11 +377,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Availability depends on the active ChatGPT tool configuration."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Availability depends on capabilities enabled for the Custom GPT."
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Capability requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -227,11 +409,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided rather than embedded in the package."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided and must be enabled/available in the GPT."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -243,11 +441,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided rather than embedded in the package."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided and must be enabled/available in the GPT."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -259,11 +473,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided rather than embedded in the package."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided and must be enabled/available in the GPT."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -275,11 +505,27 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided rather than embedded in the package."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided and must be enabled/available in the GPT."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -291,27 +537,187 @@
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided rather than embedded in the package."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided and must be enabled/available in the GPT."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "tool",
+      "id": "presentation_plan_validate",
+      "title": "Validera strukturen i en sparbar presentation-plan.md före rendering eller återupptagning.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "tool",
+      "id": "pptx_validate",
+      "title": "Validera PPTX som ZIP/Open XML och hitta saknade Content-Type-delar eller relationship-targets före leverans.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
     {
       "category": "tool",
       "id": "presentation_generate",
-      "title": "Rendera ett validerat storyboard till en redigerbar PowerPoint när full presentationsleverans krävs.",
+      "title": "Rendera ett validerat storyboard till PPTX, PDF eller HTML enligt användarens behov.",
       "criticality": "critical",
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided rather than embedded in the package."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "Tool is runtime-provided and must be enabled/available in the GPT."
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "tool",
+      "id": "presentation_validate",
+      "title": "Validera PPTX-paket, interna relationer och renderbarhet före leverans.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "tool",
+      "id": "presentation_preview",
+      "title": "Rendera slides till preview-bilder eller PDF för visuell kvalitetsgranskning.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Tool requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -322,10 +728,28 @@
       "criticality": "important",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -336,26 +760,252 @@
       "criticality": "important",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "artifact",
+      "id": "presentation_plan",
+      "title": "Kanonisk återupptagningsbar presentationsplan som levereras som nedladdningsbar Markdown-fil.",
+      "criticality": "critical",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
     {
       "category": "artifact",
       "id": "presentation_pptx",
-      "title": "Redigerbar PowerPoint är huvudartefakten för ett fullständigt presentationsuppdrag.",
+      "title": "PowerPoint-leverans. I visual-first-läge får varje slide vara en färdigrenderad helslidebild och behöver inte vara objektredigerbar.",
       "criticality": "critical",
       "runtime_states": {
         "chatgpt_chat": {
           "state": "reduced",
-          "reason": "PPTX creation depends on presentation/file-generation support in the active ChatGPT runtime."
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
+        "claude_plugin": {
           "state": "reduced",
-          "reason": "PPTX creation depends on capabilities available to the configured Custom GPT."
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "artifact",
+      "id": "presentation_pdf",
+      "title": "Visuellt stabil referensrendering av presentationen.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "artifact",
+      "id": "presentation_html",
+      "title": "Webbaserad presentationsversion med hög visuell frihet.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "artifact",
+      "id": "copilot_handoff_docx",
+      "title": "Strukturerat presentationsunderlag projicerat från presentation-plan.md.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "artifact",
+      "id": "copilot_handoff_pdf",
+      "title": "Visuellt stabil representation av Copilot-underlaget.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        }
+      }
+    },
+    {
+      "category": "artifact",
+      "id": "copilot_prompt",
+      "title": "Kort startprompt som används tillsammans med Copilot-handoff-dokumentet.",
+      "criticality": "important",
+      "runtime_states": {
+        "chatgpt_chat": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -366,10 +1016,28 @@
       "criticality": "important",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -380,10 +1048,28 @@
       "criticality": "important",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -394,10 +1080,28 @@
       "criticality": "critical",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -408,10 +1112,28 @@
       "criticality": "important",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     },
@@ -422,16 +1144,34 @@
       "criticality": "important",
       "runtime_states": {
         "chatgpt_chat": {
-          "state": "equivalent"
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         },
-        "chatgpt_custom": {
-          "state": "equivalent"
+        "claude_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_project": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "claude_skills": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "openai_plugin": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
+        },
+        "opencode": {
+          "state": "reduced",
+          "reason": "Artifact requires functional host-specific verification; packaging alone is insufficient."
         }
       }
     }
   ],
   "notes": [
-    "No canonical behavior drift detected by source/build parity checks.",
-    "Reduced tool states reflect runtime capability availability, not divergent assistant policy."
+    "This is a conservative declaration audit, NOT empirical runtime parity or release readiness.",
+    "Release requires actual host acceptance tests, slide-level behavior and PPTX/PDF delivery."
   ]
 }
