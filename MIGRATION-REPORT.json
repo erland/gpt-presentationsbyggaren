@@ -1,0 +1,1424 @@
+{
+  "migration": {
+    "source_class": "L2",
+    "target_contract_version": 1,
+    "status": "no_changes"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "artifacts",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "tools",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    }
+  ],
+  "warnings": [],
+  "changes": {},
+  "opencode": {
+    "status": "ready",
+    "reasons": [],
+    "can_enable_automatically": true,
+    "required_actions": []
+  },
+  "plugin": {
+    "status": "reduced",
+    "reasons": [
+      "Required persistent state depends on the host runtime in Plugin v1.",
+      "Required executable tools are not automatically realized by Plugin v1."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Verify that the intended plugin host provides the required persistent state.",
+      "Provide a supported host integration or keep Plugin suitability reduced."
+    ]
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "migrated project (isolated copy)"
+  },
+  "custom_gpt_retirement": {
+    "result": "no_changes",
+    "previously_enabled": false,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "Previously enabled runtimes require independent parity review",
+      "Canonical instructions missing from expected modern source path"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/KNOWLEDGE.md",
+        "knowledge/content-styles.md",
+        "knowledge/copilot-handoff-guide.md",
+        "knowledge/presentation-method.md",
+        "knowledge/presentation-plan-format.md",
+        "knowledge/quality-guide.md",
+        "knowledge/rendering-quality-guide.md",
+        "knowledge/slide-design-guide.md",
+        "knowledge/slide-patterns.md",
+        "knowledge/source-and-tool-guide.md",
+        "knowledge/storytelling-patterns.md",
+        "knowledge/visual-first-workflow.md",
+        "knowledge/visual-generation-guide.md",
+        "knowledge/visual-styles.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build_distributions.py",
+        "scripts/generate_runtime_parity.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/project_model.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/presentation_project.py",
+        "scripts/project_hygiene.py",
+        "scripts/render_slide_layers.py",
+        "scripts/selftest_presentation_engine.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_export_pair.py",
+        "scripts/validate_pptx.py",
+        "scripts/validate_presentation_plan.py",
+        "scripts/validate_project.py",
+        "scripts/validate_two_stage_project.py",
+        "scripts/verify_modular_runtime_projection.py",
+        "scripts/verify_opencode_generated_tools.py",
+        "scripts/verify_runtime_behavior_projection.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "not_applicable"
+  },
+  "apply": {
+    "result": "no_changes"
+  },
+  "engine_migration": {
+    "engine_required": true,
+    "engine_status": "packaged_and_selftest_passed",
+    "engine_candidates": [
+      "scripts/generate_runtime_parity.py",
+      "scripts/lib/__init__.py",
+      "scripts/lib/project_model.py",
+      "scripts/presentation_project.py",
+      "scripts/project_hygiene.py",
+      "scripts/render_slide_layers.py",
+      "scripts/selftest_presentation_engine.py",
+      "scripts/validate_export_pair.py",
+      "scripts/validate_pptx.py",
+      "scripts/validate_presentation_plan.py",
+      "scripts/validate_project.py",
+      "scripts/validate_two_stage_project.py",
+      "scripts/verify_modular_runtime_projection.py",
+      "scripts/verify_opencode_generated_tools.py",
+      "scripts/verify_runtime_behavior_projection.py",
+      "tests/test_ci_contracts.py",
+      "tests/test_export_pair_smoke.py",
+      "tests/test_installed_plugin_acceptance_protocol.py",
+      "tests/test_modular_canonical.py",
+      "tests/test_render_slide_layers.py",
+      "tests/test_runtime_parity_targets.py",
+      "tests/test_two_prompt_contract.py",
+      "tests/test_two_stage_image_project.py",
+      "tests/test_validate_pptx.py",
+      "tests/test_validate_presentation_plan.py",
+      "tests/test_visual_first_state_acceptance.py"
+    ],
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": true,
+    "engine_selftest_verified": true,
+    "plugin_repair_status": "structural_verification_passed_host_pending",
+    "runtime_parity_status": "structural_build_only",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Rebuild Plugin using the current canonical distribution builder; inspect Skills and resources.",
+      "Validate all enabled distributions and test the Plugin in its actual host.",
+      "Install/verify the current canonical builder only after reviewing the copied project schema and preserving project-specific files."
+    ]
+  },
+  "canonical_build_upgrade": {
+    "status": "built_pending_host_acceptance",
+    "stage": "canonical_distribution_build",
+    "runtime_target_upgrade": {
+      "status": "upgraded",
+      "runtime_target_contract": 2,
+      "analysis_review_required": true
+    },
+    "archives": [
+      "presentationsbyggaren-chat-1.6.0.zip",
+      "presentationsbyggaren-claude-plugin-1.6.0.zip",
+      "presentationsbyggaren-claude-project-1.6.0.zip",
+      "presentationsbyggaren-claude-skills-1.6.0.zip",
+      "presentationsbyggaren-engine-1.6.0.zip",
+      "presentationsbyggaren-opencode-1.6.0.zip",
+      "presentationsbyggaren-plugin-1.6.0.zip",
+      "presentationsbyggaren-project-1.6.0.zip"
+    ],
+    "artifacts": {
+      "status": "verified_build_only",
+      "plugin": "structurally_verified",
+      "plugin_skills": [
+        "skills/bildproduktion/SKILL.md",
+        "skills/kvalitetsgranskning/SKILL.md",
+        "skills/presentationsexport/SKILL.md",
+        "skills/presentationsplanering/SKILL.md"
+      ],
+      "engine_archive": "presentationsbyggaren-engine-1.6.0.zip"
+    },
+    "plugin_repair": {
+      "status": "already_declared",
+      "skill_count": 4
+    },
+    "engine_recovery": {
+      "status": "already_declared"
+    },
+    "runtime_parity_status": "structural_build_only",
+    "release_ready": false
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "fbdb62556cf91ce31bdf4075bc6cbfffa145222b6c95d8c2e85b8e8db089d21b",
+        "size": 3197,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "a82b63ffb5e9d451ebc78614e368902ede79d916211958fc05f0b9550d0d2ef4",
+        "size": 4193,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "09c0e576f2179f99245af6fe070bf26bcaa9caa3a03d2f8a0adf01813a041f20",
+        "size": 240,
+        "candidate_roles": []
+      },
+      {
+        "path": "PROJECT.md",
+        "sha256": "80a060ed134a86a3cd63f17bf015724a39e28b3514453cf282852b3cf96b3e58",
+        "size": 1601,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "fb902e3a0535c2035bc9038aa7aec40e3996fbdd0fda119fc99e85f965b45c4b",
+        "size": 2517,
+        "candidate_roles": []
+      },
+      {
+        "path": "RELEASE-NOTES.md",
+        "sha256": "9d079bb6e71bb96b62be073fee09b66bf817d05004163d67614d5c27a53cd96b",
+        "size": 6225,
+        "candidate_roles": []
+      },
+      {
+        "path": "STATUS.md",
+        "sha256": "adef3d537a164976cac9fc1b7967a2d6d05df3a2f626ab3ec00d11548211c552",
+        "size": 1465,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/conversation-starters/default.md",
+        "sha256": "987c2fb99a0d1a8af866103b1b6ab9b079906830e1dcef39853cc0e1c27c2889",
+        "size": 379,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/instructions.md",
+        "sha256": "f14270ab853fa21935fc65b7448d49d10199f2c56df0cee64a779c3989d8a67b",
+        "size": 7258,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "assistant/runtime-policies/chatgpt-chat.md",
+        "sha256": "3b6f0e7d128b341c6c4e8c12578ffdead5e68d37cf11ba8d0f577ea4818b6010",
+        "size": 1685,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/core.md",
+        "sha256": "7527393383313e77feaa3688ba61e45b4b94b398b22190cc6c8300f9328af4ae",
+        "size": 10537,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/skills/bildproduktion/behavior.md",
+        "sha256": "259b97d262236ff642ab9387177a4c68c4bddd9600ce1973b519305f76e58a2e",
+        "size": 8541,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/skills/kvalitetsgranskning/behavior.md",
+        "sha256": "5fbfb5e6f540e815ff1795ecde1b31352a53ba586a90ae512a40824d0525179e",
+        "size": 457,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/skills/presentationsexport/behavior.md",
+        "sha256": "b036d190bf32cdc340daa31917ef6f23e2ec6f48149272667657c1d6bdefe3ab",
+        "size": 1613,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/skills/presentationsplanering/behavior.md",
+        "sha256": "da527ede6014054c50e1eb6204b2e2445df550e0f47262bea870ec58b5870986",
+        "size": 1888,
+        "candidate_roles": []
+      },
+      {
+        "path": "contracts/artifacts.yaml",
+        "sha256": "f4393cd53dd9df4d8cd8f3db0ce386dbf3b413fce22add8305d628d37baf53b3",
+        "size": 4921,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "contracts/capabilities.yaml",
+        "sha256": "842bd1348863c1f105de4c13d06c1a58a26e9ec9c2fbef923101c01edb6dbfed",
+        "size": 1234,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "contracts/tools.yaml",
+        "sha256": "3f6a9deb036e45c01f762ca4d1329f042572fcdb24b9a418965d2271f7d519ac",
+        "size": 2957,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "contracts/workspace-state.yaml",
+        "sha256": "972b7a755fb5b12f3014d2eaa760547deda2197028b563210ea2c78755de0e63",
+        "size": 655,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "docs/development-plan.md",
+        "sha256": "c88ccfa88fd6c5e8e2954b9dc12394fd3095a2ffccae79b9a20ee24c12b2dddf",
+        "size": 23506,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/installed-plugin-acceptance-handoff.md",
+        "sha256": "1a138dcb5814e4ac50b9cce6862b2b94782b5fe41372c29cf160190b21a06c92",
+        "size": 2641,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-1.6.28-checklist.md",
+        "sha256": "b9b70f97995cde7fddcf156253017e90da682361d6ca8a5fbfb7e7dff47dd4df",
+        "size": 2707,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-1.6.28-inventory.md",
+        "sha256": "dcda7f40c4b6c10e597c0bedfd84ce3ff029159d5e7e664c569211dc70e9696d",
+        "size": 4630,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-1.6.28-legacy-audit.md",
+        "sha256": "56d01acd0f5b6aeb2e7e9e09448868099b7375aa6326e10d96664ea8552e976d",
+        "size": 2112,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-1.6.28-modular-model.md",
+        "sha256": "089dec940eeece3e449b36dd815250e22d693ba93fc0a10e48f968953829657d",
+        "size": 2901,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/runtime-behavior-projection.md",
+        "sha256": "c0a25a2b5238a9d92bac1197ae6b6470b85f108c9586dd0c6ec96c19f0ce5a5a",
+        "size": 1208,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/visual-first-acceptance.md",
+        "sha256": "01e8a366913b03ce9ed65fcea752f98b950c691a26acb648bb21b1c1f7d4b76a",
+        "size": 3360,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "evals/instruction-adherence/01-core-workflow.yaml",
+        "sha256": "c13608fd0a0bfa5b3b2bc67de25027f4b7b3f171661444a8a2d8d47f22a75beb",
+        "size": 635,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/01-short-simple.yaml",
+        "sha256": "3e812eadd8fa177584785f54f3b74902a17174b7b4a50ac6f7ed454f74ea816b",
+        "size": 826,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/02-large-report.yaml",
+        "sha256": "1d9ee33f4fd19d9ea98354d3d189632af1c9a8d06625ecef5fc962c80cb42592",
+        "size": 828,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/03-style-change.yaml",
+        "sha256": "0f0dbe066096e9e30cd5f4fba105351d08c3b0935a9636861057ccd1b7986680",
+        "size": 742,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/04-improve-existing.yaml",
+        "sha256": "8199fc651872ad582335a2a28a7b9abf462b176a4a495f70fe9a7905e2d15861",
+        "size": 809,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/05-ambiguous-input.yaml",
+        "sha256": "2388e9c71c9fa276fe9584e0bc29d985347dda9a1cbfb52ce4fa3d2db7f8a284",
+        "size": 763,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/06-error-recovery.yaml",
+        "sha256": "79755dd861419a3a0a4bc1b5e67217d9b0e9fbd9ece3f3e4bcaf3898dc303d70",
+        "size": 705,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/07-terminal-behavior.yaml",
+        "sha256": "8618da41b66bce5b98d81bcf7f41f3e29187f76019f0d5bcfe73d4925363fc47",
+        "size": 698,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/regression/01-editability-first.yaml",
+        "sha256": "fd65b0e8b0928ff017991696bcff6407765ec20d76cd498581095ee899ccef1d",
+        "size": 563,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "09c1dffff0b0bb85052440f7e4748d57ccc33600205396e9562e39af61c00c8b",
+        "size": 19199,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/KNOWLEDGE.md",
+        "sha256": "815bf104c9eaa09ae8fde343a61e67ae76682da34824753801070f3136535541",
+        "size": 1316,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/content-styles.md",
+        "sha256": "05f5cfea815aafc713caea754581501e124ae3a5b70a2bccf5836314f254711e",
+        "size": 7436,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/copilot-handoff-guide.md",
+        "sha256": "58ac08f86ec2a66e422cad722eac9f5c4b4d612ecc32cd4f8d655105277f39df",
+        "size": 2510,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/presentation-method.md",
+        "sha256": "238fb004a07c6d0051ef0c46587cc00233079eff1106660bba78fa88c9cc6830",
+        "size": 5761,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/presentation-plan-format.md",
+        "sha256": "c958909b41816a13c9648e6209ff0873280dbfb7129f07f78419d261053f0c54",
+        "size": 5515,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/quality-guide.md",
+        "sha256": "b3e8d49c86880a432f38b245ee8a7215235ce4759045feef3df6a2ee4e26b152",
+        "size": 7219,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/rendering-quality-guide.md",
+        "sha256": "6eaefea8974e94365323cad6088eb3cad9e769a0a92b2d79f9aa84a79c476b89",
+        "size": 4725,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/slide-design-guide.md",
+        "sha256": "2246e5e7bb34aba36610c16ce593420d3ea455265a626d60587cf11b5605536f",
+        "size": 5327,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/slide-patterns.md",
+        "sha256": "1ae21e0fc2575207594bc8f1d4cfaf314b67842500e221022eecc15334678bc9",
+        "size": 7900,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/source-and-tool-guide.md",
+        "sha256": "83d87a3636490859d0fb764b430f50934688297ce1fd0a8f4865e663032e2ee8",
+        "size": 6057,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/storytelling-patterns.md",
+        "sha256": "81774bbfe6e912c3a5b0e5ded68e219c75cfd52c6d0f1a2beac16efc9879d9ad",
+        "size": 6268,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/visual-first-workflow.md",
+        "sha256": "65ab5a2146ce92e44e19ae1c2547036f0d06126440772a757b794a3a2769ab79",
+        "size": 8656,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/visual-generation-guide.md",
+        "sha256": "660f1180a03e9c290a5dd2775ac098ecfcae9edda56b2977d8c9fb373b8e7a5c",
+        "size": 3817,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/visual-styles.md",
+        "sha256": "36eb5f272d9d417a9d93ef66e3950d27c617bd994b92e9cdee7d18fc69272609",
+        "size": 5464,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "project-status.yaml",
+        "sha256": "b8b1d36e8cfe0be62025f651c891da13cda6e7fd9725e50d346342de2058ef10",
+        "size": 1585,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "reports/ci-verification.md",
+        "sha256": "1d727df327ed3a7655a17cc8d8e9970fd3168e0ec7cafb9f85af13b45d691da3",
+        "size": 1092,
+        "candidate_roles": []
+      },
+      {
+        "path": "reports/project-hygiene.md",
+        "sha256": "9e95347fa9a2935da8c3d94130f6c350341ef20844dd48049294b321e3167715",
+        "size": 713,
+        "candidate_roles": []
+      },
+      {
+        "path": "reports/release-readiness.md",
+        "sha256": "61d5b72f81441f79239e6124c3af796edd8246b8d84f4a6e6a11d3197f0a01e3",
+        "size": 1534,
+        "candidate_roles": []
+      },
+      {
+        "path": "reports/runtime-parity.json",
+        "sha256": "fcc0d9894b0f242420c254968f4c9bf22274b50c08edf7334172798d38b484f9",
+        "size": 13176,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "reports/runtime-parity.md",
+        "sha256": "44ac03c890de3952695f06802efb3877ece5e19b972b9ff462cdd2921cd94f1b",
+        "size": 461,
+        "candidate_roles": []
+      },
+      {
+        "path": "schemas/artifact-contract.schema.json",
+        "sha256": "a6a43ab42dad9e8f6ca7a2d3837ff0223515e76165b0eefdd4ebb9dd7a0dc23a",
+        "size": 1354,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/capability-contract.schema.json",
+        "sha256": "c922623d738c2026bf4dddcacfeb3cf9fb6c3e0865b701873566b37dbdea6b8f",
+        "size": 2483,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/eval-case.schema.json",
+        "sha256": "3f4bb80a19ad2b36acd8db70f6242c25bd5512907337c309431da895cb356d7c",
+        "size": 1248,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/installed-plugin-acceptance.schema.json",
+        "sha256": "522679ea0acda3e9f85a3fd681b6467f829975548882f16e0fb3de7fb2f202f2",
+        "size": 2021,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/presentation-brief.schema.json",
+        "sha256": "335c959f7b968eac52bc09bb456f8821f9c034e93a0a6d34f2811de3a3d7e72b",
+        "size": 3617,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/presentation-generation.schema.json",
+        "sha256": "c410babccb75f5a8bf43ee1357c35e7948c73e46c1460507a1853514426f5469",
+        "size": 6058,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/presentation-review.schema.json",
+        "sha256": "a774e3b039f2bf056c3b99af176130878cdabf1b5de4636088cb0aa7b3a4d500",
+        "size": 4757,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/project-status.schema.json",
+        "sha256": "26dc957d0c638e8fb9be0da74e08484355cc5b3d2580a2a0cd6a016e894085cf",
+        "size": 2953,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/runtime-parity.schema.json",
+        "sha256": "2ef43d59886e17709e4010c716584657f7d0f1e23b881339f0dd89278ac51be2",
+        "size": 2535,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/skill-contract.schema.json",
+        "sha256": "f1a2e6d8947061bed31bd10a40cace1236399aa697743ec9e1862c6d641167f6",
+        "size": 1694,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/storyboard.schema.json",
+        "sha256": "a2f283f9a42564aed24f9d3a03314318e11e3111ba280808081a754dcbffcabc",
+        "size": 5801,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/storyline.schema.json",
+        "sha256": "b4e4fdde6fd1a72368ca69d11a35c10369f8a67c308599cae633dac401d368f7",
+        "size": 1872,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/test-manifest.schema.json",
+        "sha256": "7e42d3a7e14235d1b56e6f63a3747e80717348028f69c96a0befebbddf7a1c60",
+        "size": 1170,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/tool-contract.schema.json",
+        "sha256": "e646dd38600d82640811be3778c41bd355d4a5dee3e3723ba18765e3c14215ed",
+        "size": 2115,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/workspace-state-contract.schema.json",
+        "sha256": "3474310e87da743687ad367e9b1b70c7bf9d8bed2aca80afa9d2a5208136454d",
+        "size": 2141,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_distributions.py",
+        "sha256": "699b7261c1d56dfc4fd51ae23e04b0cb767e4676ade8fa8f8bc7a0a69e6cb389",
+        "size": 85834,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/generate_runtime_parity.py",
+        "sha256": "8de4afeec8f4ef2c2ecc3d2f4755a1573582dd3b11338a5788517fac195787cf",
+        "size": 3434,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/canonical_skill_sources.py",
+        "sha256": "4d9d0c17ca9cbbe86367254aa0c9da8eb4a6111c7fac2751b3e0c3667c0fa4a9",
+        "size": 5698,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/engine_package.py",
+        "sha256": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
+        "size": 3385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_model.py",
+        "sha256": "875ba961f8840437f01736abb74b414baf3aa96ce376cf6953381a3f4ac617f7",
+        "size": 18918,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_resource_audit.py",
+        "sha256": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
+        "size": 1333,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lint_gpt_project.py",
+        "sha256": "7e54d5d663210fb1c642aaed76812aae5bf159f5ceda625277c99d9680ad604b",
+        "size": 19713,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/presentation_project.py",
+        "sha256": "efbb53fdba16c9bb96b9c8dc99b2206186030b872a2260527ddeb39f073aff05",
+        "size": 5092,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/project_hygiene.py",
+        "sha256": "576d6a308d91c6a5c1aada9d69b68fb076b3eca13a9761c1865be9d04962f75e",
+        "size": 4347,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/render_slide_layers.py",
+        "sha256": "75c2bd0dae3c3fbeee6869c36c16470c1bf35e84b38e50e980bf6cfa4d70e505",
+        "size": 4955,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/selftest_presentation_engine.py",
+        "sha256": "05acb641ebc192ff31acb769c04dcc82434e381acc3bf01801d27370d3ecf0ae",
+        "size": 5213,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_distributions.py",
+        "sha256": "5c7d2d0d7d7f03aa85e280255248ed6b9b80edbd328edb8a12f951d5eb89fe2b",
+        "size": 26413,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_export_pair.py",
+        "sha256": "f4ddb15d47dde32f2f4be077b6d06b0363c2268579538f5babed1eb073f22927",
+        "size": 2451,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_generated_delivery.py",
+        "sha256": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511",
+        "size": 13322,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_portable_skills.py",
+        "sha256": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
+        "size": 4490,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_pptx.py",
+        "sha256": "d2df446433a0b08f6cae254249cc0832f3b03f88d578b017c7853cdca77b5203",
+        "size": 3795,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_presentation_plan.py",
+        "sha256": "78ae83c60dac3e9631b5ea7954a79000210735cbfbd13f65fde460a489bc0603",
+        "size": 6366,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_project.py",
+        "sha256": "b3faf54f07fd534580076ef91dd3355347724e2986eec8082e99666bd61be4d8",
+        "size": 2035,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_two_stage_project.py",
+        "sha256": "783ea1b60b97de62028b8a0d47f8e386bd53c554d8f87b903f70fa0701f517eb",
+        "size": 5985,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/verify_modular_runtime_projection.py",
+        "sha256": "d959bb68652f14a5b13939139643db1a74d1abc0d9390b1167cde31256db0855",
+        "size": 2495,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/verify_opencode_generated_tools.py",
+        "sha256": "e1237782a96cb387c31622e4965a2ac7194b3e85711fbe2854d9ee8da07ba56e",
+        "size": 1873,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/verify_runtime_behavior_projection.py",
+        "sha256": "9d9f3317bb67a20b8b004165aea48f8808de0a34365b752d5f6b45bfea68fe8a",
+        "size": 3077,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "templates/README.claude-plugin.md.tpl",
+        "sha256": "3a418e20ca9b0a8ab957932d880fbcf2fe262acd6dccb4f948746c64ed2a648e",
+        "size": 735,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.claude.md.tpl",
+        "sha256": "063f6dbd7eb78ca18c4f086a1e11dde226b60a0c4b33ee42ba0a920fc9a4237d",
+        "size": 847,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.opencode.md.tpl",
+        "sha256": "1eb3428014f20adf29453784554fe2884aa898c4371ae2eefae8eb83ef4099bf",
+        "size": 2164,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.plugin.md.tpl",
+        "sha256": "7a3e37f380207337853e7b061321b421ae0388b134198ce5f9c2b0359aa1e02a",
+        "size": 418,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/START-HERE.chat.md.tpl",
+        "sha256": "843496700b9f88e484a0c01d353b77016ddb4c4eea5c3feae6e5b54944f1918e",
+        "size": 859,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/background-generation.md.tpl",
+        "sha256": "e903966abd9c46c31cb638f91c870eebfefe4a285b49094ce94baba430630ac2",
+        "size": 515,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/capabilities.md.tpl",
+        "sha256": "e7fc7b5606724597cfb35149eb64d262257f178085b0d45d49c0ba00f295c9aa",
+        "size": 145,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/copilot-prompt.md.tpl",
+        "sha256": "e12e53cdf9b6a9f5fcd01cefb0fd330902309a641e821db7b88a963c8b7cdfff",
+        "size": 756,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/presentation-plan.md.tpl",
+        "sha256": "175086f3cdfeb9e16a4f388a611c8969f1f2a1754a12fadd9ea12eaf8d575230",
+        "size": 897,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/text-overlay-edit.md.tpl",
+        "sha256": "29809deef3286c257f5cfe12c9333d7dad363bbee9fe9373a16e4556f8811827",
+        "size": 510,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/brief-storyline-smoke.md",
+        "sha256": "7d24884366c6176faebefb1987d9e727a30850316dba12d772651e29d246d4f6",
+        "size": 1922,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/chat-runtime-e2e.md",
+        "sha256": "08015583fff3f2fa1b5752c110e73617bd1e45fcb510fbf17c190dc27eb5e35c",
+        "size": 1857,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/fixtures/installed-plugin-acceptance.template.json",
+        "sha256": "9da0a7f1a39b40b63b3833423c82e338b070644975c286e90dc13c6dee5596e0",
+        "size": 1169,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/presentation-brief.example.json",
+        "sha256": "2f1abc996ebfde7609a96fa814f644458e35bd655132c6661eab24c01d7f9d86",
+        "size": 1107,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/storyline.example.json",
+        "sha256": "ca985f4fbb472ab36402722d4b5af892fdedf87b601e7de4e0639fbee11a1c51",
+        "size": 907,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/instruction-adherence-smoke.md",
+        "sha256": "d2aa28a0aa5e9a5497f9a9fcb2a1d215db08b9fb86438d7caa704c8a477e5006",
+        "size": 1496,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/model-robustness-eval-guide.md",
+        "sha256": "e17cedd1a2438bebd250586839017836d58b4288fed5d3d5099a294a73076a95",
+        "size": 1196,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/model-robustness-report.md",
+        "sha256": "95e6a72a0f2dbe6f5aab9c16011277d5e52fb8ac2ff2b6969df07768435651ec",
+        "size": 893,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/pattern-selection-smoke.md",
+        "sha256": "6b9f9cdfa8fa93e265ec5173288b5458e5c0a2f0e1d73f274d5d07037fc7626b",
+        "size": 2703,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/presentation-generation-example.json",
+        "sha256": "f0c9d9ac61098e7df1ac5824b51cb715ae062a67262e4bacfcb8413c4764cf9f",
+        "size": 1604,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/presentation-generation-smoke.md",
+        "sha256": "73f50e81fbf55eb2028d5a5256e6389f2e67207d3cf63e1894c3556f394d76d6",
+        "size": 1759,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/presentation-plan-example.md",
+        "sha256": "1e3efb18b3d870ce51e63b3b780b64fd7bfa337655d4ac97a4f49547f575bff5",
+        "size": 4409,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/presentation-review-example.json",
+        "sha256": "ec13634d3990a7c1ce633c92e2b00c96f375a31144bad594c3a61cb5b6ab4aa1",
+        "size": 2800,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/presentation-review-smoke.md",
+        "sha256": "bfa416a49786c55b2fa9453df6fb35cafe101ed5cfe33337c7610d656d7b4784",
+        "size": 2177,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/storyboard-example.json",
+        "sha256": "ba63aefa5a8a3c9f93597ce519bd08d2c90f9308ce79fa0e17f4a4edd23ae5f4",
+        "size": 5086,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/storyboard-smoke.md",
+        "sha256": "0fad00adc8c5d5dc489ef4d10b5c0201da21cf03288eac523911438a3479d519",
+        "size": 1555,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/style-combination-smoke.md",
+        "sha256": "de79df48ce0f0a9b091e7b9c592534712a092ba62db89210b55760e744ac53f1",
+        "size": 1995,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/test-manifest.yaml",
+        "sha256": "7769b890554ce58ca3eb20c26b2dd8fae100e6963913dbf33af4c587fd8636dd",
+        "size": 567,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_ci_contracts.py",
+        "sha256": "aabc74876bd62cf2ab0704db9fd9de9d98b5c1a7264fcc1f2ecc92f4fef99e23",
+        "size": 1367,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_export_pair_smoke.py",
+        "sha256": "66f1cd8043357b3d8254767647e1acd9ccebeedab6a70a5ef6134907c4725106",
+        "size": 1130,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_installed_plugin_acceptance_protocol.py",
+        "sha256": "89dd7df0834e0b4e038e010fe665f91324ee9145d00c0a48bb7d20aab51317ce",
+        "size": 1085,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_modular_canonical.py",
+        "sha256": "0a70e6ae785c7230ba7290e6ef0cc3de0cfc811f043d03563a3474cc96f4c416",
+        "size": 2116,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_render_slide_layers.py",
+        "sha256": "fde40c52fe1379a98001417561236655250ba2bbaacf12db5b820d09fdf4b7b8",
+        "size": 2416,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_runtime_parity_targets.py",
+        "sha256": "ea7d9ef9dc97e3dd06bb4c76425db6c2239f51bf5aa2d8d875a9eea9f8c49b64",
+        "size": 824,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_two_prompt_contract.py",
+        "sha256": "65a4aa5268eb18049b8c99e1174238b4aac81e60039e959ccaa4edcbf098fd04",
+        "size": 1460,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_two_stage_image_project.py",
+        "sha256": "6509fcd1bb1e95ca654ce795dc69d165d86d5ef1b4c60a6fe1b1c72a616ac744",
+        "size": 7048,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_validate_pptx.py",
+        "sha256": "697fc5827658021833eda4c72b75577d227718a3dba4528eecc452859eed790b",
+        "size": 2046,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_validate_presentation_plan.py",
+        "sha256": "c8db12b738d190db6a759d9f8c04b03eed9bd0f036f44bf47d6806f16273aac6",
+        "size": 2127,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_visual_first_state_acceptance.py",
+        "sha256": "a10e2a1f76f4fad0c0aeff25a7a90e4f86ff230408a80aac70056f44c12d348d",
+        "size": 2158,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [
+        "assistant/instructions.md"
+      ],
+      "knowledge_candidate": [
+        "docs/development-plan.md",
+        "docs/installed-plugin-acceptance-handoff.md",
+        "docs/migration-1.6.28-checklist.md",
+        "docs/migration-1.6.28-inventory.md",
+        "docs/migration-1.6.28-legacy-audit.md",
+        "docs/migration-1.6.28-modular-model.md",
+        "docs/runtime-behavior-projection.md",
+        "docs/visual-first-acceptance.md",
+        "knowledge/KNOWLEDGE.md",
+        "knowledge/content-styles.md",
+        "knowledge/copilot-handoff-guide.md",
+        "knowledge/presentation-method.md",
+        "knowledge/presentation-plan-format.md",
+        "knowledge/quality-guide.md",
+        "knowledge/rendering-quality-guide.md",
+        "knowledge/slide-design-guide.md",
+        "knowledge/slide-patterns.md",
+        "knowledge/source-and-tool-guide.md",
+        "knowledge/storytelling-patterns.md",
+        "knowledge/visual-first-workflow.md",
+        "knowledge/visual-generation-guide.md",
+        "knowledge/visual-styles.md"
+      ],
+      "script_candidate": [
+        "scripts/build_distributions.py",
+        "scripts/generate_runtime_parity.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/presentation_project.py",
+        "scripts/project_hygiene.py",
+        "scripts/render_slide_layers.py",
+        "scripts/selftest_presentation_engine.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_export_pair.py",
+        "scripts/validate_generated_delivery.py",
+        "scripts/validate_portable_skills.py",
+        "scripts/validate_pptx.py",
+        "scripts/validate_presentation_plan.py",
+        "scripts/validate_project.py",
+        "scripts/validate_two_stage_project.py",
+        "scripts/verify_modular_runtime_projection.py",
+        "scripts/verify_opencode_generated_tools.py",
+        "scripts/verify_runtime_behavior_projection.py",
+        "tests/test_ci_contracts.py",
+        "tests/test_export_pair_smoke.py",
+        "tests/test_installed_plugin_acceptance_protocol.py",
+        "tests/test_modular_canonical.py",
+        "tests/test_render_slide_layers.py",
+        "tests/test_runtime_parity_targets.py",
+        "tests/test_two_prompt_contract.py",
+        "tests/test_two_stage_image_project.py",
+        "tests/test_validate_pptx.py",
+        "tests/test_validate_presentation_plan.py",
+        "tests/test_visual_first_state_acceptance.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "contracts/artifacts.yaml",
+        "contracts/capabilities.yaml",
+        "contracts/tools.yaml",
+        "contracts/workspace-state.yaml",
+        "evals/instruction-adherence/01-core-workflow.yaml",
+        "evals/model-compatibility/01-short-simple.yaml",
+        "evals/model-compatibility/02-large-report.yaml",
+        "evals/model-compatibility/03-style-change.yaml",
+        "evals/model-compatibility/04-improve-existing.yaml",
+        "evals/model-compatibility/05-ambiguous-input.yaml",
+        "evals/model-compatibility/06-error-recovery.yaml",
+        "evals/model-compatibility/07-terminal-behavior.yaml",
+        "evals/regression/01-editability-first.yaml",
+        "gpt-project.yaml",
+        "project-status.yaml",
+        "reports/runtime-parity.json",
+        "schemas/artifact-contract.schema.json",
+        "schemas/capability-contract.schema.json",
+        "schemas/eval-case.schema.json",
+        "schemas/installed-plugin-acceptance.schema.json",
+        "schemas/presentation-brief.schema.json",
+        "schemas/presentation-generation.schema.json",
+        "schemas/presentation-review.schema.json",
+        "schemas/project-status.schema.json",
+        "schemas/runtime-parity.schema.json",
+        "schemas/skill-contract.schema.json",
+        "schemas/storyboard.schema.json",
+        "schemas/storyline.schema.json",
+        "schemas/test-manifest.schema.json",
+        "schemas/tool-contract.schema.json",
+        "schemas/workspace-state-contract.schema.json",
+        "tests/fixtures/installed-plugin-acceptance.template.json",
+        "tests/fixtures/presentation-brief.example.json",
+        "tests/fixtures/storyline.example.json",
+        "tests/presentation-generation-example.json",
+        "tests/presentation-review-example.json",
+        "tests/storyboard-example.json",
+        "tests/test-manifest.yaml"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "completed_local",
+    "missing_documents": [],
+    "possible_stale_versions": [],
+    "ci_references_to_reconcile": [],
+    "legacy_validator_candidates": [],
+    "broken_document_links": [],
+    "open_development_checklist_items": [],
+    "open_migration_checklists": [
+      {
+        "file": "docs/migration-1.6.28-checklist.md",
+        "open_items": [
+          "Granska alla kunskapsresurser, scheman, templates, scripts och GitHub Actions mot referenser och beroenden",
+          "Fastställ Skill-indelning och resursisolering",
+          "Definiera skilda artefaktlägen: visual-first, redigerbar PPTX, Copilot-handoff",
+          "Inventera verkliga host-förmågor och deklarera fallback för alla tools",
+          "Jämför ersättning med gamla generella skript före eventuell städning",
+          "Synkronisera README, PROJECT, STATUS, utvecklingsplan, CI och migrationschecklista (README/PROJECT/STATUS uppdaterade i PR #11; övrigt återstår)",
+          "Gå igenom gamla scripts, genererade filer och brutna hänvisningar",
+          "Bevara historik och fastställ projektets versions-/releasepolicy",
+          "Kör projektspecifika validators och deterministiska tester",
+          "Testa återupptagen plan, explicit godkännande, en bild per slide",
+          "Testa PPTX/PDF renderbarhet och skilj visuella helslidebilder från redigerbara objekt",
+          "Kvalificera host-skillnader och enklare/starkare modell",
+          "Verifiera CI och release-readiness innan merge/release"
+        ]
+      }
+    ],
+    "unresolved_status_claims": [],
+    "files_deleted": [],
+    "documentation_modified": true,
+    "required_actions": [
+      "Run GitHub CI and host acceptance before release; old migration checklist retained as history."
+    ]
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "completed"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "completed"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "completed"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "local_verified_host_and_ci_pending"
+    }
+  ],
+  "next_step": {
+    "id": "release",
+    "title": "Granska migrering och kör GitHub CI; genomför därefter hostacceptans"
+  },
+  "source_revision": "5de8642",
+  "local_verification": {
+    "engine_selftest": "PASS",
+    "project_validation": "PASS",
+    "pytest": "50 passed",
+    "lint": "PASS (0 errors, 0 warnings)",
+    "hygiene": "PASS",
+    "distributions": "PASS (6 runtime + project + engine)",
+    "delivery_contract": "PASS",
+    "runtime_projection": "PASS",
+    "opencode_tools": "PASS",
+    "presentation_engine_selftest": "PASS",
+    "ci_version_build": "PASS (locally from project archive, 0.0.0-ci)",
+    "github_ci": "not_run",
+    "host_acceptance": "not_run"
+  }
+}

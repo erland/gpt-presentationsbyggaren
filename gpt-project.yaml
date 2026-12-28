@@ -2,10 +2,10 @@ schema_version: 1
 project:
   id: presentationsbyggaren
   name: Presentationsbyggaren
-  version: 0.3.2-rc.1
+  version: 1.6.0
   language: sv
-  description: AI-assistent för nedladdningsbar presentation plan, explicit slide-för-slide visual-first rendering,
-    kvalitetsgranskning samt kompletterande Copilot-handoff.
+  description: AI-assistent för nedladdningsbar presentation plan, explicit slide-för-slide
+    visual-first rendering, kvalitetsgranskning samt kompletterande Copilot-handoff.
 profile: workflow_research_heavy
 analysis:
   recommended_profile: workflow_research_heavy
@@ -27,11 +27,18 @@ analysis:
       activate_by_default: true
     - runtime_id: opencode
       suitability: reduced
-      rationale: Kan hantera portabel plan och validering, faktisk presentationsexport ar vardberoende.
+      rationale: Kan hantera portabel plan och validering, faktisk presentationsexport
+        ar vardberoende.
       activate_by_default: true
     - runtime_id: openai_plugin
       suitability: equivalent_runtime_dependent
-      rationale: Skills-first runtime kan bära hela presentationsmetodiken och den återupptagningsbara planen när hosten erbjuder filskrivning och presentationsgenerering.
+      rationale: Skills-first runtime kan bära hela presentationsmetodiken och den
+        återupptagningsbara planen när hosten erbjuder filskrivning och presentationsgenerering.
+      activate_by_default: true
+    - runtime_id: claude_plugin
+      suitability: reduced
+      rationale: Modulär Claude Plugin med start-router; bildgenerering, filskrivning
+        och export måste verifieras i värden.
       activate_by_default: true
   capabilities:
     web: recommended
@@ -45,37 +52,31 @@ analysis:
     templates: true
     deterministic_tests: true
     evals: recommended
-  # Optional deterministic validators for hosts with compatible Python execution.
-# Rendering and ordinary presentation work must never depend on this ZIP.
 engine:
   enabled: true
   release_repository: erland/gpt-presentationsbyggaren
   resources:
-    - scripts/validate_presentation_plan.py
-    - scripts/validate_pptx.py
-    - scripts/selftest_presentation_engine.py
-    - scripts/presentation_project.py
-    - scripts/render_slide_layers.py
-    - scripts/validate_two_stage_project.py
+  - scripts/validate_presentation_plan.py
+  - scripts/validate_pptx.py
+  - scripts/selftest_presentation_engine.py
+  - scripts/presentation_project.py
+  - scripts/render_slide_layers.py
+  - scripts/validate_two_stage_project.py
   selftest: scripts/selftest_presentation_engine.py
   required_files:
-    - scripts/validate_two_stage_project.py
-    - scripts/render_slide_layers.py
-    - scripts/presentation_project.py
-    - scripts/validate_presentation_plan.py
-    - scripts/validate_pptx.py
+  - scripts/validate_two_stage_project.py
+  - scripts/render_slide_layers.py
+  - scripts/presentation_project.py
+  - scripts/validate_presentation_plan.py
+  - scripts/validate_pptx.py
   python_dependencies:
-    - pyyaml
-    - pillow
-
+  - pyyaml
+  - pillow
 model_robustness:
-    level: guided
-    rationale: Flerstegsflödet behöver en kort operativ kärna och gates, men ingen
-      tung persistent workflowmotor för presentationsuppdrag.
-    operational_core: true
-    explicit_workflow: true
-    deterministic_gates: true
-    model_compatibility_evals: true
+  level: guided
+  separate_model_instructions: false
+  prefer_deterministic_validation: true
+  max_core_policy_hops: 1
 instructions:
   mode: modular_skills
   canonical: canonical/core.md
@@ -88,7 +89,6 @@ instructions:
     - '## Operativ kärna'
     - En slide ska normalt bära **ett huvudbudskap**.
     - '## "Gör nästa steg"'
-
 skills:
   contract_version: 1
   schema: schemas/skill-contract.schema.json
@@ -147,7 +147,6 @@ skills:
     - schemas/presentation-review.schema.json
     assets: []
     scripts: []
-
 capabilities:
   contract_version: 1
   recommendation_mode: inferred_from_use_case
@@ -202,19 +201,22 @@ artifacts:
       persistence: persistent
       multiplicity: one
       filename_pattern: presentation-plan.md
-      description: Kanonisk återupptagningsbar presentationsplan som levereras som nedladdningsbar Markdown-fil.
+      description: Kanonisk återupptagningsbar presentationsplan som levereras som
+        nedladdningsbar Markdown-fil.
     presentation_pptx:
       kind: document
       format: pptx
       requirement: required
       persistence: persistent
       multiplicity: one
-      description: PowerPoint-leverans. I visual-first-läge får varje slide vara en färdigrenderad helslidebild och behöver inte vara objektredigerbar.
+      description: PowerPoint-leverans. I visual-first-läge får varje slide vara en
+        färdigrenderad helslidebild och behöver inte vara objektredigerbar.
     presentation_pdf:
       kind: document
       format: pdf
       requirement: optional
-      condition: När runtime kan skapa en visuellt stabil följeslagare eller användaren föredrar PDF.
+      condition: När runtime kan skapa en visuellt stabil följeslagare eller användaren
+        föredrar PDF.
       persistence: persistent
       multiplicity: one
       description: Visuellt stabil referensrendering av presentationen.
@@ -230,7 +232,8 @@ artifacts:
       kind: document
       format: docx
       requirement: optional
-      condition: När användaren vill skapa en redigerbar presentation via Microsoft Copilot eller motsvarande presentationsverktyg.
+      condition: När användaren vill skapa en redigerbar presentation via Microsoft
+        Copilot eller motsvarande presentationsverktyg.
       persistence: persistent
       multiplicity: one
       filename_pattern: copilot-handoff.docx
@@ -368,7 +371,8 @@ tools:
   - id: presentation_plan_validate
     type: script
     requirement: recommended
-    purpose: Validera strukturen i en sparbar presentation-plan.md före rendering eller återupptagning.
+    purpose: Validera strukturen i en sparbar presentation-plan.md före rendering
+      eller återupptagning.
     script: scripts/validate_presentation_plan.py
     deterministic: true
     mutates_workspace: false
@@ -376,7 +380,8 @@ tools:
   - id: pptx_validate
     type: script
     requirement: recommended
-    purpose: Validera PPTX som ZIP/Open XML och hitta saknade Content-Type-delar eller relationship-targets före leverans.
+    purpose: Validera PPTX som ZIP/Open XML och hitta saknade Content-Type-delar eller
+      relationship-targets före leverans.
     script: scripts/validate_pptx.py
     deterministic: true
     mutates_workspace: false
@@ -384,7 +389,8 @@ tools:
   - id: presentation_generate
     type: api_action
     requirement: required
-    purpose: Rendera ett validerat storyboard till PPTX, PDF eller HTML enligt användarens behov.
+    purpose: Rendera ett validerat storyboard till PPTX, PDF eller HTML enligt användarens
+      behov.
     action: presentation.generate
     deterministic: false
     mutates_workspace: true
@@ -406,11 +412,6 @@ tools:
     mutates_workspace: true
     runtime_fallback: manual
   schema: schemas/tool-contract.schema.json
-model_robustness:
-  level: guided
-  separate_model_instructions: false
-  prefer_deterministic_validation: true
-  max_core_policy_hops: 1
 runtime:
   custom_gpt:
     enabled: false
@@ -440,7 +441,6 @@ runtime:
       knowledge: knowledge
     templates:
       readme: templates/README.opencode.md.tpl
-
   plugin:
     enabled: true
     role: peer_distribution
@@ -499,6 +499,12 @@ runtime:
       required: true
       checksums: true
     deterministic_build: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 runtime_parity:
   registered_runtimes:
   - chatgpt_chat
@@ -506,6 +512,7 @@ runtime_parity:
   - claude_skills
   - opencode
   - openai_plugin
+  - claude_plugin
 build_system:
   targets:
   - project
@@ -514,6 +521,7 @@ build_system:
   - claude_project
   - claude_skills
   - opencode
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -545,8 +553,14 @@ build_system:
       builder: opencode
       artifact_type: opencode_zip
       filename_pattern: <project-id>-opencode-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   project_filename_pattern: <project-id>-project-<version>.zip
-
+  runtime_target_contract: 2
 knowledge_architecture:
   canonical_root: knowledge
 workflow:
@@ -575,3 +589,5 @@ testing:
   manifest: tests/test-manifest.yaml
   manifest_schema: schemas/test-manifest.schema.json
   eval_case_schema: schemas/eval-case.schema.json
+build:
+  build_claude_plugin_zip: true

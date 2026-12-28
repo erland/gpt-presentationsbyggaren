@@ -2,6 +2,7 @@ schema_version: 1
 project:
   id: presentationsbyggaren
   name: Presentationsbyggaren
+  version: 1.6.0
 plan:
   path: docs/development-plan.md
   total_steps: 31
@@ -65,12 +66,15 @@ state:
   overall: warning
   blocking_issues: []
   warnings:
-  - Live cross-model-kvalificering mot minst en enklare och en starkare modell är fortfarande inte körd.
+  - Live cross-model-kvalificering mot minst en enklare och en starkare modell är
+    fortfarande inte körd.
   - 0.3.2 behöver praktiskt test av explicit slidekommando efter varje bild.
+  - 'GPT Byggaren 1.7.1: GitHub CI och verklig Claude Plugin-hostacceptans återstår.'
 next_step:
-  recommended: practical-explicit-slide-flow-test
-  title: Praktiskt testa explicit slidekommando
-  reason: Informationssteget, vänteläget och nedladdningsbar Presentation Plan är implementerade. Nästa test ska verifiera att användaren kan godkänna en bild och explicit välja nästa slide.
+  recommended: verify-migration-ci
+  title: Granska migrering och kör GitHub CI
+  reason: Lokala deterministiska kontroller och bygg verifieras; faktisk hostacceptans
+    återstår.
 resume:
   supported: true
   required_files:
@@ -79,4 +83,5 @@ resume:
   - docs/development-plan.md
   - STATUS.md
   - PROJECT.md
-  human_readable_status: 0.3.2 steg 28–30 samt OpenAI Plugin-steg 31 är implementerade. Bildflödet använder explicit godkännande + slide-nummer, presentation-plan.md levereras som fil och Plugin är aktiv som equivalent_runtime_dependent peer runtime.
+  human_readable_status: Migrerad till GPT Byggaren 1.7.1; sex peer-runtimes och separat
+    presentationsmotor. Historiska steg 1–31 bevarade.

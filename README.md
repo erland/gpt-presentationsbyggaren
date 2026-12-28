@@ -16,19 +16,22 @@ Innan första visual-first-genereringen förklaras arbetsformen. En bildgenereri
 
 ## Arkitektur och distributioner
 
-Migrerad till GPT Byggaren Engine **1.6.28**. Gemensam `canonical/core.md` och fyra modulära Skills: `presentationsplanering`, `bildproduktion`, `presentationsexport` och `kvalitetsgranskning`.
+Migrerad till GPT Byggaren Engine **1.7.1**. Gemensam `canonical/core.md` och fyra modulära Skills: `presentationsplanering`, `bildproduktion`, `presentationsexport` och `kvalitetsgranskning`.
 
-Fem aktiva distributioner byggs från samma kanoniska källor:
+Sex aktiva distributioner byggs från samma kanoniska källor:
 - ChatGPT Chat
 - OpenAI Plugin
 - Claude Project
 - Claude Skills
+- Claude Plugin (starta med `/presentationsbyggaren:start`)
 - OpenCode
 
 Hostförmågor varierar: filskrivning, bildgenerering, renderad förhandsvisning och PPTX/PDF måste prövas innan faktiskt resultat utlovas. Historisk ChatGPT Custom-distribution är inte ett aktivt byggmål.
 
-CI installerar versionslåst originalmotor och verifierar källor, motor, tester, fem distributioner och projektpaket. Att distributionsbygget passerar är inte liktydigt med ett funktionellt test av bild-/presentationsgenerering.
+CI installerar versionslåst originalmotor och verifierar källor, motor, tester, sex distributioner och projektpaket. Att distributionsbygget passerar är inte liktydigt med ett funktionellt test av bild-/presentationsgenerering.
+
+Projektversion **1.6.0** följer senaste releasetagg 1.5.2. Den separata presentationsmotorn är valfri för deterministisk validering. Tvåstegsbildflödet, med separata promptar och turgräns, är oförändrat.
 
 ## Status och nästa steg
 
-Se `STATUS.md`, `project-status.yaml` och `docs/migration-1.6.28-checklist.md`. Praktiskt visual-first-flöde, faktisk PPTX/PDF-rendering och cross-model-kvalificering återstår inför release.
+Se `STATUS.md`, `project-status.yaml` och `docs/migration-1.7.1-checklist.md`. Praktiskt visual-first-flöde, faktisk PPTX/PDF-rendering och cross-model-kvalificering återstår inför release.

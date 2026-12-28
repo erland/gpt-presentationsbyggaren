@@ -1,3 +1,10 @@
+# 1.6.0 – migrering till GPT Byggaren 1.7.1
+
+- Sex peer-distributioner inklusive Claude Plugin med start-router.
+- Samma fyra kanoniska Skills, Knowledge och projektspecifik Engine.
+- CI/release låser motorversion och SHA-256; verifierar samtliga åtta ZIP-filer.
+- Funktionell hostacceptans återstår.
+
 # Release notes – 0.3.2-rc.1
 
 ## Explicit slide interaction och nedladdningsbar Presentation Plan

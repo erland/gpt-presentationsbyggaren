@@ -1,12 +1,14 @@
-# Runtime parity report
+# Runtime-paritet (deklarativ kontroll)
 
-Reference: canonical contracts in `gpt-project.yaml` and `assistant/instructions.md`.
+**Ingen runtime är funktionellt accepterad enbart genom denna rapport.**
 
-| Runtime | Level | Release |
-|---|---|---|
-| chatgpt_chat | high | publish |
-| chatgpt_custom | high | publish_with_warning |
+| Runtime | Status |
+|---|---|
+| chatgpt_chat | Hosttest återstår |
+| claude_plugin | Hosttest återstår |
+| claude_project | Hosttest återstår |
+| claude_skills | Hosttest återstår |
+| openai_plugin | Hosttest återstår |
+| opencode | Hosttest återstår |
 
-## Result
-
-No blockerande canonical drift detected. Both supported runtimes use the same canonical instruction. Tool-dependent functions remain capability-dependent and are explicitly marked as reduced where appropriate.
+Kör praktiska, värdspecifika tester för plan, bildgodkännande och PPTX/PDF innan release.
